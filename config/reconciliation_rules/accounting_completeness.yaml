@@ -1,0 +1,42 @@
+# Declarative Reconciliation Expectation Rules (Data, not code)
+# Every event of type X must produce expected accounting entries Y within window W.
+rule_set: "accounting-event-completeness"
+version: "1.0.0"
+mode: "read-only"
+
+rules:
+  - id: "RULE-ACC-001"
+    name: "Installment creation requires accounting entries"
+    source_event_type: "INSTALLMENT_CREATED"
+    expected_entry_types: ["INSTALLMENT_PRINCIPAL_DR", "INSTALLMENT_RECEIVABLE_CR"]
+    window_minutes: 60
+    severity: "HIGH"
+    owner_team: "Credit Cycle Ops"
+    suggested_playbook: "Verify credit-cycle release job logs and reprocess unposted installment event IDs."
+
+  - id: "RULE-ACC-002"
+    name: "Purchase clearing requires double-entry ledger posting"
+    source_event_type: "PURCHASE_CLEARED"
+    expected_entry_types: ["CARDHOLDER_RECEIVABLE_DR", "SETTLEMENT_CLEARING_CR"]
+    window_minutes: 30
+    severity: "CRITICAL"
+    owner_team: "Settlement Ops"
+    suggested_playbook: "Compare clearing batch file totals against MSIV ledger journal and replay missing postings."
+
+  - id: "RULE-ACC-003"
+    name: "Cardholder payment requires cash and receivable offset"
+    source_event_type: "PAYMENT_POSTED"
+    expected_entry_types: ["CASH_SETTLEMENT_DR", "CARDHOLDER_RECEIVABLE_CR"]
+    window_minutes: 30
+    severity: "HIGH"
+    owner_team: "Payments Reconciliation"
+    suggested_playbook: "Check payment rail webhook delivery and accounting script mapping."
+
+  - id: "RULE-ACC-004"
+    name: "Credit cycle statement close requires interest accrual entry"
+    source_event_type: "STATEMENT_CLOSED"
+    expected_entry_types: ["INTEREST_ACCRUAL_DR", "INTEREST_INCOME_CR"]
+    window_minutes: 120
+    severity: "MEDIUM"
+    owner_team: "Billing & Statements"
+    suggested_playbook: "Inspect statement close calendar configuration and accounting event type binding."

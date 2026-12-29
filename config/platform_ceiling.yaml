@@ -1,0 +1,60 @@
+# Layer 1: MSIV Platform Ceiling
+# Global limits and risk-class controls that no tenant policy may exceed.
+platform:
+  name: "Ibrv Intelligence Layer"
+  core: "MSIV Deterministic Core"
+  version: "1.0.0"
+  cell_id: "cell-br-sa-east-1"
+
+risk_classes:
+  R0:
+    name: "Read"
+    description: "Explain an exception; answer a question; query OLAP or read config"
+    requires_approval: false
+    requires_step_up: false
+    allowed_in_production: true
+  R1:
+    name: "Sandbox write"
+    description: "Configure a product or run synthetic tests in the sandbox"
+    requires_approval: false
+    requires_step_up: false
+    allowed_in_production: false
+  R2:
+    name: "Production change"
+    description: "Promote a configuration manifest; update limits or fees in production"
+    requires_approval: true
+    maker_checker: true
+    requires_step_up: false
+    allowed_in_production: true
+  R3:
+    name: "Money or irreversible"
+    description: "Issue a funded card; adjust a balance; trigger irreversible ledger action"
+    requires_approval: true
+    maker_checker: false
+    requires_step_up: true
+    allowed_in_production: true
+    auto_allow_within_caps: true
+
+global_caps:
+  max_token_ttl_seconds: 900        # 15 minutes hard ceiling
+  max_single_use_card_amount: 2500  # Platform ceiling USD
+  max_single_use_cards_per_day: 100
+  max_tool_calls_per_minute: 120
+  max_tokens_per_month: 50000000
+  resolve_write_allowed: false      # Phase 1 MVP: Resolve is strictly read-only
+
+knowledge_audiences:
+  - External/Tenants
+  - Internal Sales/Teammates
+  - Internal Developer
+
+role_knowledge_access:
+  admin: ["External/Tenants"]
+  product_manager: ["External/Tenants"]
+  divisional_manager: ["External/Tenants"]
+  branch_manager: ["External/Tenants"]
+  operations_analyst: ["External/Tenants"]
+  developer: ["External/Tenants"]
+  agent: ["External/Tenants"]
+  msiv_support: ["External/Tenants", "Internal Sales/Teammates"]
+  msiv_engineer: ["External/Tenants", "Internal Sales/Teammates", "Internal Developer"]

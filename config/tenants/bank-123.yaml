@@ -1,0 +1,77 @@
+tenant_id: "bank-123"
+display_name: "Aurora Retail Bank"
+org_id: "cards-br"
+home_cell: "cell-br-sa-east-1"
+kms_key_id: "kms-bank-123-sa-east-1"
+
+entitlements:
+  products:
+    - revolving_credit
+    - virtual_cards
+    - corporate_cards
+    - installments
+    - tokenization
+    - accounting
+  ibrv_features:
+    - configure
+    - resolve_readonly
+    - connect_mcp
+    - migrate_preview
+    - analytics_olap
+
+roles:
+  admin:
+    permissions: ["*"]
+    can_approve_risk: ["R2", "R3"]
+  product_manager:
+    permissions: ["configure.*", "knowledge.read", "context.read", "analytics.read", "resolve.read"]
+    can_approve_risk: ["R2"]
+  divisional_manager:
+    permissions: ["configure.read", "resolve.read", "approvals.approve", "limits.read"]
+    can_approve_risk: ["R2", "R3"]
+  branch_manager:
+    permissions: ["cards.virtual.create", "cards.read", "accounts.read", "context.read", "knowledge.read"]
+    can_approve_risk: ["R3"]
+  operations_analyst:
+    permissions: ["resolve.read", "analytics.read", "context.read", "knowledge.read", "audit.read"]
+    can_approve_risk: []
+  developer:
+    permissions: ["connect.discover", "connect.sandbox.*", "knowledge.read"]
+    can_approve_risk: []
+  agent:
+    permissions: ["connect.discover", "cards.virtual.create", "cards.read", "accounts.read", "knowledge.read"]
+    can_approve_risk: []
+
+registered_agents:
+  travel-assistant:
+    owner: "bank-123"
+    client_cert_thumbprint: "sha256:travel-assistant-bank-123-mtls-01"
+    allowed_scopes: ["cards.virtual.create", "cards.read", "accounts.read", "connect.discover"]
+    allowed_envs: ["sandbox", "production"]
+    limits:
+      single_use_card_max_amount: 500.0
+      single_use_card_daily_count: 20
+      calls_per_minute: 30
+      daily_budget_usd: 150.0
+  ops-copilot:
+    owner: "ibrv"
+    client_cert_thumbprint: "sha256:ibrv-ops-copilot-workload"
+    allowed_scopes: ["configure.*", "resolve.read", "analytics.read", "knowledge.read", "context.read"]
+    allowed_envs: ["sandbox", "production"]
+    limits:
+      calls_per_minute: 60
+      daily_budget_usd: 250.0
+  reconcile-investigator:
+    owner: "ibrv"
+    client_cert_thumbprint: "sha256:ibrv-reconcile-workload"
+    allowed_scopes: ["resolve.read", "knowledge.read", "context.read", "analytics.read"]
+    allowed_envs: ["production"]
+    limits:
+      calls_per_minute: 40
+      daily_budget_usd: 100.0
+
+budgets:
+  monthly_tokens: 10000000
+  monthly_conversations: 25000
+  monthly_spend_usd: 5000.0
+  alert_threshold_ratio: 0.80

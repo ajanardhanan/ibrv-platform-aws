@@ -1,0 +1,49 @@
+tenant_id: "bank-456"
+display_name: "Meridian Commercial Bank"
+org_id: "commercial-us"
+home_cell: "cell-us-east-1"
+kms_key_id: "kms-bank-456-us-east-1"
+
+entitlements:
+  products:
+    - revolving_credit
+    - corporate_cards
+    - accounting
+  ibrv_features:
+    - configure
+    - resolve_readonly
+
+roles:
+  admin:
+    permissions: ["*"]
+    can_approve_risk: ["R2", "R3"]
+  product_manager:
+    permissions: ["configure.*", "knowledge.read", "context.read", "resolve.read"]
+    can_approve_risk: ["R2"]
+  operations_analyst:
+    permissions: ["resolve.read", "context.read", "knowledge.read", "audit.read"]
+    can_approve_risk: []
+
+registered_agents:
+  ops-copilot:
+    owner: "ibrv"
+    client_cert_thumbprint: "sha256:ibrv-ops-copilot-workload"
+    allowed_scopes: ["configure.*", "resolve.read", "knowledge.read", "context.read"]
+    allowed_envs: ["sandbox", "production"]
+    limits:
+      calls_per_minute: 45
+      daily_budget_usd: 120.0
+  reconcile-investigator:
+    owner: "ibrv"
+    client_cert_thumbprint: "sha256:ibrv-reconcile-workload"
+    allowed_scopes: ["resolve.read", "knowledge.read", "context.read"]
+    allowed_envs: ["production"]
+    limits:
+      calls_per_minute: 30
+      daily_budget_usd: 80.0
+
+budgets:
+  monthly_tokens: 4000000
+  monthly_conversations: 10000
+  monthly_spend_usd: 2000.0
+  alert_threshold_ratio: 0.80
