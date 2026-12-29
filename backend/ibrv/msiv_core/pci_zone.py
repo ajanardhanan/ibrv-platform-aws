@@ -25,7 +25,7 @@ class PciZoneVault:
         spend_limit: float,
         category: str,
         valid_days: int,
-        brand: str = "VISA",
+        brand: str = "SIVV",
     ) -> dict[str, Any]:
         card_id = f"crd_{uuid.uuid4().hex[:12]}"
         # Generate synthetic PAN & CVV strictly inside PCI zone

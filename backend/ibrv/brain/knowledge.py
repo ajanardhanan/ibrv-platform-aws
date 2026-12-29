@@ -109,8 +109,8 @@ SEED_KNOWLEDGE_DOCS: list[KnowledgeDocument] = [
         method="POST",
         endpoint="/tokenization/v1/programs/{programId}/settings",
         risk_class="R2",
-        summary="Enable Visa/network tokenization, Apple Pay / Google Pay provisioning, and card-on-file lifecycle updates.",
-        tags=["tokenization", "visa", "wallet", "cards"],
+        summary="Enable SIVV/network tokenization, Apple Pay / Google Pay provisioning, and card-on-file lifecycle updates.",
+        tags=["tokenization", "sivv", "wallet", "cards"],
     ),
     KnowledgeDocument(
         doc_id="msiv-acc-01",

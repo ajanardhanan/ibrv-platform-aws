@@ -54,7 +54,7 @@ class ConfigureEngine:
             "name": params.get("name", journey.title),
             "program": {
                 "type": params.get("type", "revolving_credit"),
-                "network": params.get("network", "visa"),
+                "network": params.get("network", "sivv"),
                 "shared_limit": params.get("shared_limit", {"mode": "corporate", "amount": 50000}),
             },
             "fees": params.get("fees", {"annual": 0, "late_payment": {"percent": 2.0}}),

@@ -101,7 +101,7 @@ class MsivCoreSimulator:
                     "production",
                     "Aurora Everyday Debit",
                     "DEBIT",
-                    "visa",
+                    "sivv",
                     {
                         "shared_limit": None,
                         "fees": {"annual": 0, "late_payment": {"percent": 0.0}},
@@ -118,7 +118,7 @@ class MsivCoreSimulator:
                     "sandbox",
                     "Aurora Everyday Debit",
                     "DEBIT",
-                    "visa",
+                    "sivv",
                     {
                         "shared_limit": None,
                         "fees": {"annual": 0, "late_payment": {"percent": 0.0}},
@@ -135,7 +135,7 @@ class MsivCoreSimulator:
                     "production",
                     "Meridian Corporate T&E",
                     "CREDIT",
-                    "visa",
+                    "sivv",
                     {
                         "shared_limit": {"mode": "corporate", "amount": 120000},
                         "fees": {"annual": 95, "late_payment": {"percent": 1.5}},
@@ -170,7 +170,7 @@ class MsivCoreSimulator:
                     "dep-219",
                     "clearing-ingestor",
                     "release-2.1.9",
-                    "Updated Visa clearing parser for multi-currency cross-border settlement files",
+                    "Updated SIVV clearing parser for multi-currency cross-border settlement files",
                     (now - timedelta(hours=8)).isoformat(),
                 ),
             )

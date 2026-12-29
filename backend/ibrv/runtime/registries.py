@@ -133,9 +133,9 @@ JOURNEY_REGISTRY: dict[str, JourneyPackage] = {
         risk_class="R2",
         required_feature="configure",
         default_params={
-            "name": "Revolving Credit Visa Classic",
+            "name": "Revolving Credit SIVV Classic",
             "type": "revolving_credit",
-            "network": "visa",
+            "network": "sivv",
             "shared_limit": {"mode": "corporate", "amount": 50000},
             "fees": {"annual": 0, "late_payment": {"percent": 2.0}},
             "installments": {"max": 12, "interest": {"monthly_percent": 1.99}},
@@ -154,9 +154,9 @@ JOURNEY_REGISTRY: dict[str, JourneyPackage] = {
         risk_class="R2",
         required_feature="configure",
         default_params={
-            "name": "Corporate Travel & Expense Visa",
+            "name": "Corporate Travel & Expense SIVV",
             "type": "corporate_credit",
-            "network": "visa",
+            "network": "sivv",
             "shared_limit": {"mode": "corporate", "amount": 150000},
             "fees": {"annual": 75, "late_payment": {"percent": 1.5}},
             "installments": {"max": 6, "interest": {"monthly_percent": 1.49}},
@@ -177,7 +177,7 @@ JOURNEY_REGISTRY: dict[str, JourneyPackage] = {
         default_params={
             "name": "Promo 0% 6-Month Installment Plan",
             "type": "revolving_credit",
-            "network": "visa",
+            "network": "sivv",
             "shared_limit": {"mode": "individual", "amount": 15000},
             "fees": {"annual": 0, "late_payment": {"percent": 2.0}},
             "installments": {"max": 6, "interest": {"monthly_percent": 0.0}},

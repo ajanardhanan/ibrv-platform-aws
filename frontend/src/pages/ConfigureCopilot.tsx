@@ -10,7 +10,7 @@ interface Props {
 export default function ConfigureCopilot({ tenant, onRefreshGlobal, onNavigate }: Props) {
   const [journeyId, setJourneyId] = useState('launch-revolving-credit');
   const [prompt, setPrompt] = useState('Help me launch a revolving credit product with $50,000 corporate shared limit and 12x installments');
-  const [programName, setProgramName] = useState('Revolving Credit Visa Classic');
+  const [programName, setProgramName] = useState('Revolving Credit SIVV Classic');
   const [sharedLimit, setSharedLimit] = useState(50000);
   const [annualFee, setAnnualFee] = useState(0);
   const [maxInst, setMaxInst] = useState(12);

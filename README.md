@@ -2,6 +2,14 @@
 
 Self-contained AWS-deployable edition of the **IBRV Intelligence Layer** for the **MSIV Deterministic Core**, pre-configured for personal AWS Account **`635891300000`** (region `us-east-1`, cell `cell-us-east-1`) with native **Amazon Bedrock Converse API** + **Bedrock Guardrails** + **Per-Tenant KMS** + **S3 Object Lock Audit Ledger** + **DynamoDB** + **ECS Fargate + ALB**.
 
+## Architecture Documentation & Diagrams
+
+![IBRV Platform Architecture Diagram](docs/ibrv-architecture-diagram.png)
+
+- **Architecture Spec (Markdown):** [`docs/ibrv-architecture.md`](docs/ibrv-architecture.md)
+- **Architecture Spec (Interactive HTML with all 9 vector diagrams):** [`docs/ibrv-architecture.html`](docs/ibrv-architecture.html)
+- **System, Data Store & Deployment Cell Diagram:** [`docs/ibrv-architecture-diagram.svg`](docs/ibrv-architecture-diagram.svg) · [`docs/ibrv-architecture-diagram.html`](docs/ibrv-architecture-diagram.html) · [`docs/ibrv-architecture-diagram.png`](docs/ibrv-architecture-diagram.png)
+
 ## What Runs in AWS Account `635891300000`
 
 | Layer | AWS Service | Terraform File |

@@ -22,7 +22,7 @@ CAPABILITY_GRAPH: dict[str, CapabilityPath] = {
         features=["Shared limit", "Fees", "Installments", "Tokenization"],
         configuration=[
             "program.type=revolving_credit",
-            "program.network=visa",
+            "program.network=sivv",
             "shared_limit.{mode,amount}",
             "fees.{annual,late_payment.percent}",
             "installments.{max,interest.monthly_percent}",

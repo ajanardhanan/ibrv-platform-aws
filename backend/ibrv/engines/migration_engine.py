@@ -17,8 +17,8 @@ class MigrationPreviewEngine:
         "mappings": [
             {
                 "legacy_code": "LEG-REV-CLASSIC",
-                "legacy_name": "Classic Revolving Visa",
-                "proposed_msiv_program": "CREDIT / revolving_credit (visa)",
+                "legacy_name": "Classic Revolving SIVV",
+                "proposed_msiv_program": "CREDIT / revolving_credit (sivv)",
                 "confidence": 0.96,
                 "status": "AUTO_MAPPED",
                 "evidence": "Matches 30-day cycle, 12x installments, standard late fee schema.",
